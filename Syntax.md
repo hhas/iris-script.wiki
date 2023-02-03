@@ -212,3 +212,78 @@ but not:
     a_command b_command b_label: value a_label: value
 
 as this will treat the `b_label: value` argument as belonging to `a_command`.
+
+
+## Operator syntax
+
+Some commonly used commands define custom [[operators]] syntax as an alternative to standard command syntax. For example, the standard library defines a custom `+` operator over the `+` command so that:
+
+    ‘+’ { LEFT_EXPR, RIGHT_EXPR }
+
+can be written using standard arithmetic notation:
+
+     LEFT_EXPR + RIGHT_EXPR
+
+Similarly, it defines a custom `while` operator over the `while` command so that:
+
+    ‘while’ { TEST, repeat: ACTION }
+
+can be written as:
+
+     while TEST repeat ACTION
+
+Advantage: TEST can be written as a low-punctuation command. Disadvantage: `while` and `repeat` are reserved words, which cannot be be used elsewhere unless single-quoted.
+
+Caution: library-defined operator syntax reserves symbolic and/or alphanumeric names for use in that syntax. e.g. The standard library reserves `to`, `if`, `then`, `else`, `repeat`, `while`, `tell`, and other alphanumeric names. If a reserved name is used outside of its operator syntax, a syntax or other error will occur.
+
+e.g. If operator syntax is not loaded, this is a valid command:
+
+    while { TEST, repeat: ACTION }
+
+If operator syntax is loaded, the following are valid:
+
+    ‘while’ { TEST, repeat: ACTION }
+
+     while TEST repeat ACTION
+
+but this will produce a syntax error as the complete `while TEST repeat ACTION` operator was not matched:
+
+    while { TEST, repeat: ACTION }
+
+
+User caution: Take care when operator syntax is close to low-punctuation command syntax, e.g.:
+
+     while TEST repeat: ACTION
+
+is a valid low-punctuation command only if the `while` operator is not loaded. If the `while` operator is loaded, the colon will cause a syntax error.
+
+Developer caution: Avoid overuse of operator syntax, especially when reserving alphanumeric names which can conflict with names of commands used in user scripts. Reserved names can significantly affect how user scripts are parsed.
+
+When a library-defined operator syntax is imported, it [currently] applies to the entire script. Consider if a custom operator syntax is warranted, minimize use of alphanumeric verbs and nouns, and favor command syntax where practical.
+
+TO DO: operator import behavior needs to be stable and predictable within user scripts. For convenience, standard library commands and operators are imported by default (though one or both may be explicitly excluded). Importing a third-party library will not import its operators by default; these must be explicitly requested by the script. Library imports may/should/must be versioned to avoid ambiguity: a script may declare the versions of the libraries against which it was originally written, and it is up to the library importer to determine if a newer/older installed library is API compatible.
+
+
+## Core punctuation
+
+In addition to the punctuation characters described above, the following characters are reserved by iris:
+
+    . ? ! ;
+
+Period, question, and exclamation marks can be used interchangeably with comma (`,`) to separate/terminate expressions. Currently there is no difference in behavior, but in future custom interpreter behaviors may be assigned to each, e.g. `?` might invoke a debugger dialog upon evaluating the preceding command; `!` might force a “destructive” command to be performed without displaying “Are you sure?” confirmation. 
+
+Semi-colons are used to “pipe” the output value of one command as the first argument to the next, e.g.:
+
+    say { read “Enter name:” }
+
+may be sequentially written as:
+
+    read “Enter name:”; say
+
+TO DO: This behavior may change in future to allow other arguments to be substituted using `_`.
+
+
+## Annotations
+
+Annotations are delimited by `«` and `»` characters and may contain user documentation, code comments, TODOs, etc. The parser currently discards all annotations; this will change in future.
+
