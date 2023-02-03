@@ -1,5 +1,5 @@
 # Iris language guide
 
-* [Syntax]
-* [Operators]
-* [Commands]
+* [[Syntax]]
+* [[Operators]]
+* [[Commands]]
