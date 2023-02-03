@@ -1,8 +1,6 @@
-# iris
+# Syntax
 
-## Syntax
-
-### Number
+## Number
 
     ( '+' | '-' )? digit+ ( '.' digit+ )?
     
@@ -16,7 +14,7 @@ TO DO: exponent notation, e.g. `3.14e-10`
 TO‘ DO: lexer for matching thousands notation, e.g. `12,345,678`
 
 
-### String
+## String
 
     ( '"' | '“' | '”' ) char* ( ( '""' | '““' | '””' ) char* )* ( '"' | '“' | '”' )
 
@@ -30,7 +28,7 @@ Strings can contain any character, including linebreaks. To include a double quo
     “Bob says ““Hello”” to you.”
 
 
-### Name
+## Name
 
 A name consists of one or more alphanumeric characters (the first character must not be a digit), OR one or more symbol characters:
 
@@ -62,7 +60,7 @@ To treat a name as an ordinary command name, regardless of whether or not it is 
     ‘>=’
 
 
-### Symbol
+## Symbol
 
     '#' name
 
@@ -80,7 +78,7 @@ Symbolic names must be single-quoted when preceded by a hash:
     #‘+’
 
 
-### Ordered list
+## Ordered list
 
     '[' ']' | '[' expr ( sep expr )* ']'
 
@@ -100,7 +98,7 @@ Multiple items must be separated by commas and/or linebreaks:
 BUG: exprs within lists are not eagerly evaled, e.g. `[ 1+1 ]` → `[ ‘+’ {1, 1} ]` but should yield `[ 2 ]` unless explicitly coerced to expression
 
 
-### Key-value list
+## Key-value list
 
     '[' : ']' | '[' key ':' expr ( sep key ':' expr )* ']'
 
@@ -121,7 +119,7 @@ Keys are arbitrary numbers, strings, and/or symbols.
 BUG: the parser currently fails on Symbol keys.
 
 
-### Record
+## Record
 
     '{' '}' | '{' label ':' expr ( sep label ':' expr )* '}'
 
@@ -158,7 +156,7 @@ Labeled properties can be accessed by name:
 TO DO: access property name and/or value by index (need to decide semantics, since LH operand is a command [name]; thus `key {at: 1} of {…}` may be ambiguous if record contains a property named `key`); main reason for this is to enable native introspection of records
 
 
-### Group
+## Group
 
     '(' ')' | '(' expr ( sep expr )* ')'
 
@@ -169,7 +167,7 @@ Parentheses provide grouping of single expressions (e.g. to override operator pr
     ( say { “Hello” }, say { “World” } )
 
 
-### Command
+## Command
 
     name record?
 
