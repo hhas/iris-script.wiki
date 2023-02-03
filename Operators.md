@@ -1,5 +1,3 @@
-# Operator syntax
-
 Some commonly used commands provide custom operator syntax as a low-punctuation alternative to standard command syntax, e.g. the standard library defines a custom `while` operator syntax over the `while` command so that:
 
     ‘while’ { TEST, repeat: ACTION }
