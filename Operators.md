@@ -202,4 +202,35 @@ As an alternative to parentheses, groups may be delimited by `do` and `done` key
 
 (`to` = command handler, describes actions to be performed; `when` = event handler, responds to external notifications; a command handler errors upon receiving unknown arguments; an event handler ignores unknown arguments)
 
-A handler signature consists of the handler’s name, optionally followed by a parameter record, optionally followed by `returning` operator, the right operand of which is a type command describing the handler’s return value.
+For example:
+
+    to Hello {name as string} returning nothing run say (“Hello ’ & name).
+
+A handler signature consists of the handler’s name, optionally followed by a parameter record, followed by `returning` operator, the right operand of which is a type command describing the handler’s return value, e.g.:
+
+    Hello name returning nothing
+
+    Hello {name as string} returning nothing
+
+    Hello {name: name as string, with_emphasis: emphasis as optional boolean with_default false} returning nothing
+
+A parameter record is of form:
+
+    {label: binding as coercion}
+
+The binding is the name under which the corresponding command argument is stored within the handler’ scope (activation record). The label and coercion are optional. If the label is omitted, the binding name is used for both. If the coercion is omitted, any value except `nothing` is accepted.
+
+The `returning` operator can be omitted when defining a handler, in which case the handler’s return type defaults to any value (including `nothing`).
+
+These signatures are equivalent (the first uses operator syntax, the second uses command syntax only):
+
+    Hello {name as string, with_emphasis: emphasis as optional boolean with_default false} returning nothing
+
+    ‘returning’ {
+      Hello {
+        name: ‘as’ {name, string}, 
+        with_emphasis: ‘as’ {emphasis, ‘optional’ {boolean, with_default: false}}
+      },
+      nothing
+    }
+
