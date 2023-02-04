@@ -1,24 +1,24 @@
 ## Shell commands
 
+    help
+
     clear
 
     commands
 
-    help
-
     operators
-
-    pp {value as optional}
-
-    quit
 
     read {prompt as optional string with_default “?”} returning string
 
     say {message as string} returning string
 
+    pp {value as optional}
+
     spp {value as optional}
 
     unset {name as name}
+
+    quit
 
 Type ‘help’ in the interactive shell to view documentation.
 
@@ -44,6 +44,11 @@ Example of use (using “pipe” syntax):
     ✎ "Bob"; uppercase; format_code; write
     “““BOB”””
     ☺︎ nothing
+
+Tip: Use `pp`/`spp` to inspect the previous line as a value (a group of expressions):
+
+    ✎ pp
+    ((write (format_code (uppercase “Bob”))))
 
 
 ## Type commands
