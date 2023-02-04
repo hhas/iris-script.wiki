@@ -200,7 +200,7 @@ As an alternative to parentheses, groups may be delimited by `do` and `done` key
 
     when SIGNATURE run ACTION
 
-(`to` = command handler, describes actions to be performed; `when` = event handler, responds to external notifications; a command handler errors upon receiving unknown arguments; an event handler ignores unknown arguments)
+(`to` = command handler, describes actions to be performed; `when` = event handler, responds to notifications; the difference is that an event handler ignores any unmatched arguments whereas a command handler throws an “unknown argument” error, so event handlers can ignore arguments they aren't interested in)
 
 For example:
 
