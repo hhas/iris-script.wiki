@@ -17,7 +17,7 @@ For example:
 
 ### Targeting applications
 
-Use `tell TARGET to ACTION` to send commands to an application:
+Use `tell TARGET to ACTION` to direct commands to an application:
 
     tell Finder to open home  « open the home folder in a window »
     
@@ -27,9 +27,19 @@ Use `tell TARGET to ACTION` to send commands to an application:
         make new: #paragraph at: end of paragraphs of d with_data: “Hello” 
     done
 
-BUG: `set…to…` isn't delegating correctly when left operand is not a reference (i.e. it should bind the result of `make` to the name `d` in the parent scope)
+BUG: `set…to…` isn't delegating correctly when left operand is not a reference (i.e. it should bind the result of `make` to the name `d` in the parent scope, the app’s `set` handler effectively operating as a multimethod that dispatches on its left operand being an app-defined command or local name); alternatively, `set` could be reserved for external targets only and `label:value` notation used to bind locally
 
 Unlike AppleScript’s `tell` statement, which redirects *all* commands to the target object, iris sends commands which are not handled by the target object to the parent scope as normal.
+
+Tell blocks can be nested, as in AppleScript:
+
+    tell Finder to do
+        tell home to do
+            tell folders to do
+                get name
+            done
+        done
+    done
 
 
 ### Basic commands
@@ -144,7 +154,8 @@ Once you've constructed an object specifier that identifies all of the elements 
 
 The following sections explain how to use each of these reference forms.
 
-#### `at` (by index)
+
+### `at` (by index)
 
 Identifies a single element object by its position.
 
@@ -152,14 +163,12 @@ Syntax:
 
     elements at selector
 
-
 The `selector` value is a non-zero integer representing the object's index position. The first element has index `1`, the second element's index is `2`, the third is `3`, and so on. Negative numbers can be used to count backwards from the last element: `-1` indicates the last element, `-2` the second-to-last, and so on.
 
 Examples:
 
     words at 3
     items at -1
-
 
 Some applications also allow non-integer values to be used. For example, Finder also accepts a `File` object that identify a file/folder/disk location anywhere in the file system:
 
@@ -174,7 +183,6 @@ Syntax:
 
     elements named selector
 
-
 The `selector` value is a string representing the object's name as given in its `name` property.
 
 Examples:
@@ -182,12 +190,12 @@ Examples:
     disk named “Macintosh HD”
     file named “index.html”
 
-
-#### Notes
+Notes:
 
 Applications usually treat object names as case-insensitive. 
 
 Where multiple element have the same name, a by-name reference only identifies the first element found with that name.  If you wish to identify _all_ elements with the same name, use `where` instead.
+
 
 ### `id` (by unique identifier)
 
@@ -201,7 +209,6 @@ Examples
 
     window id 4321
 
-
 ### `first`/`middle`, `last`, `any` (by absolute position)
 
 Identify the first, middle, or last element, or a randomly chosen element.
@@ -213,13 +220,11 @@ Syntax:
     last elements
     any elements
 
-
 Examples:
 
     first document
     last paragraph
     any file
-
 
 ### `before`/`after` (by relative position)
 
@@ -230,11 +235,9 @@ Syntax:
     class_name before element
     class_name after element
 
-
 The `class_name` value is a keyword object indicating the class of the nearest object to select (e.g. `document`, `folder`). For example, to specify the next folder after 'Music' in the user's home folder:
 
     folder after folder named “Music” of home of Finder
-
 
 Examples:
     
@@ -256,11 +259,9 @@ The beginning and end elements are declared relative to the object containing th
 
     paragraph at 3
 
-
 Thus, to select every paragraph from the third through to the second-to-last:
 
     paragraphs from paragraphs at 3 thru paragraph at -2
-
 
 When the start and end elements are the same class as the elements being selected, which is frequently the case, `thru` can be written much more concisely, like this:
 
@@ -271,7 +272,6 @@ When the start and end elements are the same class as the elements being selecte
 Some applications can understand quite complex range requests. For example, the following will work in Tex-Edit Plus:
     
     words from character at 5 thru paragraph at -2 of first document
-
 
 Examples:
 
@@ -287,7 +287,6 @@ Identifies zero or more elements whose properties and/or elements match one or m
 Syntax:
 
     elements where test_reference
-
 
 The `test_reference` value is composed of the following:
 
@@ -317,14 +316,11 @@ Containment tests:
     relative_reference contains value
     relative_reference is_in value
 
-
 The following logic tests are supported:
 
     relative_reference and relative_reference
     relative_reference or relative_reference
     not relative_reference
-
-
 
 **Important:** These are the only operations understood by the `where` reference form. You cannot construct test clauses using other operators (e.g. `+`, `%`) or functions (`trim`, `round`), as the Apple Event Object Model does not recognize these and cannot perform them itself.
 
@@ -342,7 +338,6 @@ Examples:
 
 TO DO: `it` is not yet implemented
 
-
 When testing certain classes of element, such as words and paragraphs, you can even apply a containment test directly to it. For example, to specify every word that isn't "Wednesday" within the front TextEdit document:
 
     (words where it is_not_same_as “Wednesday”) of first document of TextEdit
@@ -359,7 +354,6 @@ Syntax:
     before element
     after element
 
-
 Examples:
 
     end of documents
@@ -372,16 +366,16 @@ TO DO: how to pass event attributes (timeout, considering/ignoring, send options
 
 To direct commands to an application, use a `tell` block:
 
-	tell APP to COMMAND
+    tell APP to COMMAND
 	
-	tell APP to do
-		COMMAND
-		...
-	done
+    tell APP to do
+        COMMAND
+        ...
+    done
 
 For example:
 
-	tell app “com.apple.music” to quit
+    tell app “com.apple.music” to quit
  
 
 ### Command syntax
@@ -392,7 +386,7 @@ A command optionally accepts a single “arguments” object which contains the 
 
 The following `close` command closes all TextEdit documents, asking the user what to do about any unsaved changes:
 	
-	tell TextEdit to close every document saving: #ask
+    tell TextEdit to close every document saving: #ask
 
 
 ### Examples
@@ -453,7 +447,6 @@ is written more neatly as:
 The `count` command doesn't exactly replicate AS's own behavior, which automatically adds an `each:` parameter. Cocoa-based apps are unaffected but some Carbon-based apps (e.g.Finder) will error without it, in which case `count some_reference each: #item` should be sufficient. 
 
 
-
 ### Command errors
 
 TO DO: errors are not yet fully implemented, nor the means to catch them
@@ -488,7 +481,7 @@ Unlike AppleScript, which implicitly sends a `get` command to any unresolved ref
     
 is equivalent to (AppleScript):
 	
-	tell application id "com.apple.textedit"
+    tell application id "com.apple.textedit"
         set d to a reference to every document
     end tell
 
@@ -496,7 +489,7 @@ In these scripts, the value assigned to `d` is a reference: `every document of �
 
 This is **not** the same as (AppleScript):
 	
-	tell application id "com.apple.textedit"
+    tell application id "com.apple.textedit"
         set d to every document
     end tell
 
