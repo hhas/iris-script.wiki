@@ -3,3 +3,4 @@
 * [[Syntax]]
 * [[Operators]]
 * [[Commands]]
+* [[aelib]]
