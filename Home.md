@@ -12,7 +12,15 @@
 
 Iris is a “stealth [Logo](https://el.media.mit.edu/logo-foundation/what_is_logo/logo_programming.html)”, which is in turn a “stealth Lisp”. While there are technical advantages arising from homoiconicity, the real benefits are cognitive. Algol/C languages by their syntactic and semantic design present a worldview that is seriously skewed: the language appears more important than its users. Logo places its users front and center, in charge not only of using the base language but growing and reshaping it so it better represents the ideas and behaviors which are of interest her.
 
-Logo encourages *compositional* thinking. Given a built-in vocabulary of simple, general-purpose words as her starting point, the user adds her own custom words which perform the tasks which are of interest to her. New, more powerful, task-specific words are composed from existing ones:
+Logo encourages *compositional* thinking. The entire language is conceptually expressed with just three Key Concepts:
+
+1. This is a Word.
+
+2. This is how you Perform words.
+
+3. This is how you Add your own words.
+
+Given a built-in vocabulary of simple, general-purpose words as her starting point, the user adds her own custom words which perform the tasks which are of interest to her. New, more powerful, task-specific words are composed from existing ones:
 
     forward 50 right 90
 
